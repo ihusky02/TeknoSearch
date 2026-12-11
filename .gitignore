@@ -1,0 +1,7 @@
+build/
+build-arm64/
+dist/
+*.click
+__pycache__/
+*.pyc
+.clickable/

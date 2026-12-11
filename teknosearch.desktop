@@ -1,0 +1,17 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Terminal=false
+Exec=bin/teknosearch %U
+Icon=assets/icon.svg
+Name=TeknoSearch
+Name[pl]=TeknoSearch
+Comment=High-security Chromium 140 browser for Ubuntu Touch with Google Search
+Comment[pl]=Bezpieczna przeglądarka Chromium 140 dla Ubuntu Touch z wyszukiwarką Google
+Keywords=teknosearch;chromium;chrome;browser;web;google;przegladarka;internet;
+X-Lomiri-Touch=true
+X-Ubuntu-Touch=true
+X-Lomiri-Single-Instance=true
+X-Lomiri-Splash-Show-Header=false
+X-Lomiri-Splash-Color=#1a73e8
+X-Lomiri-Splash-Image=assets/splash.svg

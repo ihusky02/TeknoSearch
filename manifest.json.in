@@ -1,0 +1,16 @@
+{
+  "name": "teknosearch.ihusky02",
+  "description": "High-security Chromium 140 browser for Ubuntu Touch 24.04 with Google Search, C++ Ad/Tracker Shield, HTTPS-First, Incognito mode, and hardware GPU acceleration.",
+  "architecture": "@CLICK_ARCH@",
+  "title": "TeknoSearch",
+  "hooks": {
+    "teknosearch": {
+      "apparmor": "teknosearch.apparmor",
+      "desktop": "teknosearch.desktop",
+      "urls": "teknosearch.url-dispatcher"
+    }
+  },
+  "version": "1.0.0",
+  "maintainer": "Stanisław Tłołka <stanislawtlolka@gmail.com>",
+  "framework": "ubuntu-touch-24.04-2.x"
+}

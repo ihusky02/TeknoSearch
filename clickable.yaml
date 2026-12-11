@@ -1,0 +1,15 @@
+clickable_minimum_required: 8.4.0
+builder: cmake
+framework: ubuntu-touch-24.04-2.x
+kill: teknosearch
+dependencies_target:
+  - qt6-base-dev
+  - qt6-declarative-dev
+  - qt6-webengine-dev
+dependencies_host:
+  - qt6-base-dev-tools
+  - qt6-declarative-dev-tools
+build_args:
+  - -DCMAKE_BUILD_TYPE=Release
+  - -DQT_HOST_PATH=/usr
+  - -DQT_HOST_PATH_CMAKE_DIR=/usr/lib/x86_64-linux-gnu/cmake
