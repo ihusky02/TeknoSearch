@@ -9,7 +9,7 @@
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QUrl>
-#include <QtWebEngineQuick/QtWebEngineQuick>
+#include <QtWebEngine/QtWebEngine>
 
 namespace {
 
@@ -55,16 +55,11 @@ void configureFairphone5GpuAndSecurity() {
 
     qputenv("QTWEBENGINE_CHROMIUM_FLAGS", flags.join(QLatin1Char(' ')).toUtf8());
 
-    // Respect Fairphone 5 HiDPI scaling (480 dpi / GridUnit=24) cleanly under Qt6 Wayland/Mir
     if (qEnvironmentVariableIsEmpty("QT_AUTO_SCREEN_SCALE_FACTOR")) {
         qputenv("QT_AUTO_SCREEN_SCALE_FACTOR", "1");
     }
     if (qEnvironmentVariableIsEmpty("QT_ENABLE_HIGHDPI_SCALING")) {
         qputenv("QT_ENABLE_HIGHDPI_SCALING", "1");
-    }
-    // Use GLES/OpenGL backend matching Halium 13 libhybris Adreno driver
-    if (qEnvironmentVariableIsEmpty("QSG_RHI_BACKEND")) {
-        qputenv("QSG_RHI_BACKEND", "opengl");
     }
 }
 
@@ -73,15 +68,17 @@ void configureFairphone5GpuAndSecurity() {
 int main(int argc, char *argv[]) {
     configureFairphone5GpuAndSecurity();
 
+    QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     // Must be called BEFORE constructing QGuiApplication!
-    QtWebEngineQuick::initialize();
+    QtWebEngine::initialize();
 
     QGuiApplication app(argc, argv);
     // Keep organizationName empty so Qt uses ~/.local/share/teknosearch.ihusky02
     // and ~/.cache/teknosearch.ihusky02 (exact Ubuntu Touch AppArmor sandbox paths).
     QCoreApplication::setApplicationName(QStringLiteral("teknosearch.ihusky02"));
     QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0"));
-    QQuickStyle::setStyle(QStringLiteral("Basic"));
+    QQuickStyle::setStyle(QStringLiteral("Default"));
 
     // Parse optional URL passed by lomiri-url-dispatcher (%U)
     QString initialUrl;

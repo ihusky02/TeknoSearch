@@ -1,7 +1,7 @@
-import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
-import QtWebEngine
+import QtQuick 2.12
+import QtQuick.Controls 2.12
+import QtQuick.Layouts 1.12
+import QtWebEngine 1.10
 
 ApplicationWindow {
     id: win
@@ -80,7 +80,7 @@ ApplicationWindow {
         downloadPath: browserCtrl.downloadsDir
 
         Component.onCompleted: browserCtrl.attachProfile(persistentProfile)
-        onDownloadRequested: function(dl) { win.handleDownload(dl) }
+        onDownloadRequested: win.handleDownload(download)
     }
 
     WebEngineProfile {
@@ -92,7 +92,7 @@ ApplicationWindow {
         downloadPath: browserCtrl.downloadsDir
 
         Component.onCompleted: browserCtrl.attachProfile(incognitoProfile)
-        onDownloadRequested: function(dl) { win.handleDownload(dl) }
+        onDownloadRequested: win.handleDownload(download)
     }
 
     // ------------------------------------------------------------------
@@ -186,8 +186,8 @@ ApplicationWindow {
                 }
             }
         })
-        dl.isFinishedChanged.connect(function() {
-            if (dl.isFinished) {
+        dl.stateChanged.connect(function() {
+            if (dl.state === WebEngineDownloadItem.DownloadCompleted) {
                 for (var i = 0; i < downloadsModel.count; i++) {
                     if (downloadsModel.get(i).fileName === fname) {
                         downloadsModel.setProperty(i, "done", true)
@@ -218,8 +218,8 @@ ApplicationWindow {
 
     Connections {
         target: browserCtrl
-        function onBookmarksChanged() { win.refreshLists() }
-        function onHistoryChanged() { win.historyList = browserCtrl.listHistory("", 150) }
+        onBookmarksChanged: win.refreshLists()
+        onHistoryChanged: win.historyList = browserCtrl.listHistory("", 150)
     }
 
     Timer {
@@ -565,13 +565,13 @@ ApplicationWindow {
                         }
                     }
 
-                    onLoadingChanged: function(info) {
+                    onLoadingChanged: {
                         if (index >= 0 && index < tabsModel.count) {
-                            var isLd = (info.status === WebEngineView.LoadStartedStatus)
+                            var isLd = (loadRequest.status === WebEngineView.LoadStartedStatus)
                             tabsModel.setProperty(index, "loading", isLd)
                             tabsModel.setProperty(index, "canBack", canGoBack)
                             tabsModel.setProperty(index, "canForward", canGoForward)
-                            if (info.status === WebEngineView.LoadSucceededStatus && !model.incognito) {
+                            if (loadRequest.status === WebEngineView.LoadSucceededStatus && !model.incognito) {
                                 browserCtrl.recordHistory(url.toString(), title)
                             }
                         }
@@ -583,27 +583,27 @@ ApplicationWindow {
                         }
                     }
 
-                    onNavigationRequested: function(request) {
+                    onNavigationRequested: {
                         var u = request.url.toString()
                         if (u.indexOf("tel:") === 0 || u.indexOf("mailto:") === 0 || u.indexOf("message:") === 0) {
-                            request.reject()
+                            request.action = WebEngineNavigationRequest.IgnoreRequest
                             browserCtrl.openExternalUrl(u)
                         }
                     }
 
-                    onNewWindowRequested: function(request) {
+                    onNewViewRequested: {
                         var u = request.requestedUrl.toString()
                         if (u && u.length > 0) {
                             win.openNewTab(u, model.incognito)
                         }
                     }
 
-                    onFullScreenRequested: function(request) {
+                    onFullScreenRequested: {
                         request.accept()
                         win.isFullscreen = request.toggleOn
                     }
 
-                    onFeaturePermissionRequested: function(securityOrigin, feature) {
+                    onFeaturePermissionRequested: {
                         win.pendingPermTab = wv
                         win.pendingPermOrigin = securityOrigin
                         win.pendingPermFeature = feature
@@ -611,7 +611,7 @@ ApplicationWindow {
                         permissionDialog.open()
                     }
 
-                    onCertificateError: function(error) {
+                    onCertificateError: {
                         error.defer()
                         win.pendingCertError = error
                         win.pendingCertUrl = error.url.toString()
@@ -1603,7 +1603,7 @@ ApplicationWindow {
         }
         onAccepted: {
             if (win.pendingCertError) {
-                win.pendingCertError.acceptCertificate()
+                win.pendingCertError.ignoreCertificateError()
                 win.pendingCertError = null
             }
         }

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.16)
 project(teknosearch VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -16,7 +16,7 @@ if(NOT DEFINED CLICK_ARCH)
     endif()
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS
+find_package(Qt5 REQUIRED COMPONENTS
     Core
     Gui
     Qml
@@ -24,8 +24,8 @@ find_package(Qt6 REQUIRED COMPONENTS
     QuickControls2
     Network
     Sql
+    WebEngine
     WebEngineCore
-    WebEngineQuick
 )
 
 add_executable(teknosearch
@@ -37,15 +37,15 @@ add_executable(teknosearch
 )
 
 target_link_libraries(teknosearch PRIVATE
-    Qt6::Core
-    Qt6::Gui
-    Qt6::Qml
-    Qt6::Quick
-    Qt6::QuickControls2
-    Qt6::Network
-    Qt6::Sql
-    Qt6::WebEngineCore
-    Qt6::WebEngineQuick
+    Qt5::Core
+    Qt5::Gui
+    Qt5::Qml
+    Qt5::Quick
+    Qt5::QuickControls2
+    Qt5::Network
+    Qt5::Sql
+    Qt5::WebEngine
+    Qt5::WebEngineCore
 )
 
 configure_file(manifest.json.in ${CMAKE_CURRENT_BINARY_DIR}/manifest.json @ONLY)

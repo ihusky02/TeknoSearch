@@ -1,0 +1,7 @@
+FROM clickable/amd64-ut24.04-2.x-arm64:latest
+
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ninja-build \
+        qtwebengine5-dev:arm64 && \
+    rm -rf /var/lib/apt/lists/*

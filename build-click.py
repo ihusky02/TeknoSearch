@@ -28,19 +28,18 @@ def build_openstore_click() -> Path:
         f"{ROOT}:/src",
         "-w",
         "/src/build-arm64",
-        "fp5-qt6-webengine-sdk:latest",
+        "fp5-qt5-webengine-sdk:latest",
         "bash",
         "-lc",
         (
-            "rm -rf /src/build-arm64/stage && mkdir -p /src/build-arm64/stage && "
+            "rm -rf /src/build-arm64/stage /src/build-arm64/CMakeCache.txt /src/build-arm64/CMakeFiles && "
+            "mkdir -p /src/build-arm64/stage && "
             "cmake -G Ninja /src "
             "-DCMAKE_BUILD_TYPE=Release "
             "-DCMAKE_SYSTEM_NAME=Linux "
             "-DCMAKE_SYSTEM_PROCESSOR=aarch64 "
             "-DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ "
             "-DCMAKE_PREFIX_PATH=/usr/lib/aarch64-linux-gnu/cmake "
-            "-DQT_HOST_PATH=/usr "
-            "-DQT_HOST_PATH_CMAKE_DIR=/usr/lib/x86_64-linux-gnu/cmake "
             "-DCLICK_ARCH=arm64 "
             "-DCMAKE_INSTALL_PREFIX=/ && "
             "ninja -v && "

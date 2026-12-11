@@ -1,6 +1,6 @@
 {
   "name": "teknosearch.ihusky02",
-  "description": "High-security Chromium 140 browser for Ubuntu Touch 24.04 with Google Search, C++ Ad/Tracker Shield, HTTPS-First, Incognito mode, and hardware GPU acceleration.",
+  "description": "High-security Chromium (QtWebEngine) browser for Ubuntu Touch 24.04 with Google Search, C++ Ad/Tracker Shield, HTTPS-First, Incognito mode, and hardware GPU acceleration.",
   "architecture": "@CLICK_ARCH@",
   "title": "TeknoSearch",
   "hooks": {

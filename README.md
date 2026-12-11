@@ -4,10 +4,10 @@
   <img src="assets/icon.svg" width="112" height="112" alt="TeknoSearch Icon" />
 </p>
 
-**TeknoSearch** is a high-security, hardware-accelerated **Chromium 140** (`QtWebEngine 6`) web browser built natively for **Ubuntu Touch 24.04-2.x** (`arm64`), tuned for modern HiDPI OLED smartphones (such as Fairphone 5 with Qualcomm Adreno / Halium 13 EGL/GLES).
+**TeknoSearch** is a high-security, hardware-accelerated **Chromium** (`QtWebEngine 5.15`) web browser built natively for **Ubuntu Touch 24.04-2.x** (`arm64`), tuned for modern HiDPI OLED smartphones (such as Fairphone 5 with Qualcomm Adreno / Halium 13 EGL/GLES) and verified with OpenStore `click-review` (`pass`).
 
 ## Features
-- **Chromium 140 Engine (`QtWebEngine 6`):** Fast Blink + V8 rendering with hardware GPU rasterization, zero-copy compositing, smooth scrolling, and accelerated video decoding.
+- **Chromium Engine (`QtWebEngine 5.15`):** Fast Blink + V8 rendering with hardware GPU rasterization, zero-copy compositing, smooth scrolling, and accelerated video decoding.
 - **Google as Default Search Engine:** Smart Omnibox with live Google Suggest autocomplete combined with local Bookmarks and History.
 - **Chrome-style Touch Experience:**
   - Multi-tab manager with visual tab switcher and tab counter badge.

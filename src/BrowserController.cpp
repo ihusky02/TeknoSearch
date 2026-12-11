@@ -21,7 +21,7 @@
 #include <QUrlQuery>
 #include <QtWebEngineCore/QWebEngineCookieStore>
 #include <QtWebEngineCore/qtwebenginecoreversion.h>
-#include <QtWebEngineQuick/QQuickWebEngineProfile>
+#include <QtWebEngine/QQuickWebEngineProfile>
 
 BrowserController::BrowserController(SecurityInterceptor *interceptor, const QString &initialUrl, QObject *parent)
     : QObject(parent), m_interceptor(interceptor), m_initialUrl(initialUrl) {
@@ -215,7 +215,7 @@ QString BrowserController::webCacheDir() const {
 }
 
 QString BrowserController::chromiumVersion() const {
-    return QStringLiteral("Chromium 140.0.7339.225 (QtWebEngine %1)").arg(QString::fromLatin1(QTWEBENGINECORE_VERSION_STR));
+    return QStringLiteral("Chromium (QtWebEngine %1)").arg(QString::fromLatin1(QTWEBENGINECORE_VERSION_STR));
 }
 
 QString BrowserController::googleSearchUrl(const QString &query) const {
