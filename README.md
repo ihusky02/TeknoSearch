@@ -30,7 +30,7 @@ clickable review --arch arm64
 ```
 
 ### Prebuilt OpenStore `.click` Installer
-Download the prebuilt `teknosearch.ihusky02_1.0.0_arm64.click` package from the [GitHub Releases](https://github.com/ihusky02/TeknoSearch/releases) page to install via OpenStore or directly on Ubuntu Touch 24.04-2.x.
+Download the prebuilt `teknosearch_1.0.0_arm64.click` package from the [GitHub Releases](https://github.com/ihusky02/TeknoSearch/releases) page to install via OpenStore or directly on Ubuntu Touch 24.04-2.x.
 
 ## License
 GNU General Public License v3.0 or later ([LICENSE](LICENSE)).

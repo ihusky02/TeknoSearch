@@ -18,7 +18,7 @@ bool readStoredForceDarkFlag() {
     if (xdg.isEmpty()) {
         xdg = QDir::homePath() + QStringLiteral("/.local/share");
     }
-    QFile f(xdg + QStringLiteral("/teknosearch.ihusky02/force_dark.flag"));
+    QFile f(xdg + QStringLiteral("/teknosearch/force_dark.flag"));
     if (!f.open(QIODevice::ReadOnly)) return false;
     return f.readAll().trimmed() == "1";
 }
@@ -74,9 +74,9 @@ int main(int argc, char *argv[]) {
     QtWebEngine::initialize();
 
     QGuiApplication app(argc, argv);
-    // Keep organizationName empty so Qt uses ~/.local/share/teknosearch.ihusky02
-    // and ~/.cache/teknosearch.ihusky02 (exact Ubuntu Touch AppArmor sandbox paths).
-    QCoreApplication::setApplicationName(QStringLiteral("teknosearch.ihusky02"));
+    // Keep organizationName empty so Qt uses ~/.local/share/teknosearch
+    // and ~/.cache/teknosearch (exact Ubuntu Touch AppArmor sandbox paths).
+    QCoreApplication::setApplicationName(QStringLiteral("teknosearch"));
     QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0"));
     QQuickStyle::setStyle(QStringLiteral("Default"));
 

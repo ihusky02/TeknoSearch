@@ -29,7 +29,7 @@ BrowserController::BrowserController(SecurityInterceptor *interceptor, const QSt
     if (xdg.isEmpty()) {
         xdg = QDir::homePath() + QStringLiteral("/.local/share");
     }
-    m_dataDir = xdg + QStringLiteral("/teknosearch.ihusky02");
+    m_dataDir = xdg + QStringLiteral("/teknosearch");
     QDir().mkpath(m_dataDir);
 
     initDatabase();
@@ -209,7 +209,7 @@ QString BrowserController::webCacheDir() const {
     if (xdgCache.isEmpty()) {
         xdgCache = QDir::homePath() + QStringLiteral("/.cache");
     }
-    QString dir = xdgCache + QStringLiteral("/teknosearch.ihusky02/webengine");
+    QString dir = xdgCache + QStringLiteral("/teknosearch/webengine");
     QDir().mkpath(dir);
     return dir;
 }

@@ -47,13 +47,13 @@ def build_openstore_click() -> Path:
             "DESTDIR=/src/build-arm64/stage cmake --install . && "
             "cd /src/dist && click build /src/build-arm64/stage --no-validate && "
             f"chown -R {uid}:{gid} /src/build-arm64 /src/dist && "
-            "ls -la /src/dist/teknosearch.ihusky02_*.click"
+            "ls -la /src/dist/teknosearch_*.click"
         ),
     ]
     subprocess.run(cmd, check=True)
-    clicks = sorted(DIST_DIR.glob("teknosearch.ihusky02_*_arm64.click"))
+    clicks = sorted(DIST_DIR.glob("teknosearch_*_arm64.click"))
     if not clicks:
-        raise RuntimeError("click build did not produce teknosearch.ihusky02_*_arm64.click")
+        raise RuntimeError("click build did not produce teknosearch_*_arm64.click")
     return clicks[-1]
 
 
